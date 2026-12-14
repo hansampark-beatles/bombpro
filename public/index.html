@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>폭탄 해제 대작전 · 중등</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 첫 화면 -->
+  <section id="home" class="screen">
+    <div class="card home-card">
+      <div class="logo">💣</div>
+      <h1>폭탄 해제 대작전 <span class="edition">중등</span></h1>
+      <p class="sub">한 명은 폭탄을 보고, 한 명은 설명서를 보고!<br>말로만 힘을 합쳐 폭탄을 해제하세요.</p>
+      <label class="field">내 이름
+        <input id="nameInput" maxlength="10" placeholder="이름을 입력하세요" autocomplete="off">
+      </label>
+      <button id="createBtn" class="btn primary big">방 만들기</button>
+      <div class="divider"><span>또는</span></div>
+      <div class="join-row">
+        <input id="codeInput" inputmode="numeric" maxlength="4" placeholder="방 번호 4자리" autocomplete="off">
+        <button id="joinBtn" class="btn">입장하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대기실 -->
+  <section id="lobby" class="screen hidden">
+    <div class="card lobby-card">
+      <div class="code-box">
+        <small>방 번호</small>
+        <b id="roomCode">----</b>
+        <small>친구에게 이 번호를 알려주세요</small>
+      </div>
+      <h3>참가자 <span class="muted">(최대 3명)</span></h3>
+      <ul id="playerList"></ul>
+      <div class="role-help">
+        <div><b>💣 해제반</b> 폭탄을 보고 직접 만져요. 설명서는 볼 수 없어요.</div>
+        <div><b>📖 전문가반</b> 설명서를 봐요. 폭탄은 볼 수 없어요.</div>
+        <div><b>👀 관찰자</b> 해제반 화면과 설명서를 모두 볼 수 있어요.</div>
+      </div>
+      <h3>레벨</h3>
+      <div id="levelBtns"></div>
+      <p id="levelDesc" class="muted center"></p>
+      <button id="startBtn" class="btn primary big">게임 시작</button>
+      <p id="lobbyHint" class="muted center"></p>
+      <button id="leaveBtn" class="btn ghost">방 나가기</button>
+    </div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game" class="screen hidden">
+    <header class="topbar">
+      <span id="levelTag" class="tag"></span>
+      <span id="roleTag" class="tag"></span>
+      <span class="spacer"></span>
+      <span class="timer-box">⏱ <span class="timer-text">0:00</span></span>
+      <span id="strikes" class="strikes"></span>
+      <button id="obsToggle" class="btn small hidden"></button>
+      <button id="giveUpBtn" class="btn small danger hidden">🏳 포기하기</button>
+    </header>
+    <main id="bombArea"></main>
+    <main id="manualArea" class="hidden"></main>
+  </section>
+
+  <div id="result" class="overlay hidden"></div>
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="rules.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

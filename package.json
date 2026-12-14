@@ -1,0 +1,13 @@
+{
+  "name": "bomb-squad",
+  "version": "1.0.0",
+  "description": "폭탄 해제 대작전 - 말로 협력하는 2~3인용 퍼즐 게임",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "socket.io": "^4.8.0"
+  }
+}
